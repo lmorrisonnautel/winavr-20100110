@@ -79,9 +79,9 @@ cd "${SRC}/binutils-build"
   --enable-static
 # Configure the host modules before LDFLAGS is overridden. -all-static is a
 # libtool flag, and a subdirectory configure treats it as a linker option.
-make configure-host
-make -j"${JOBS}" LDFLAGS="-all-static"
-make install
+make configure-host MAKEINFO=true
+make -j"${JOBS}" MAKEINFO=true LDFLAGS="-all-static"
+make MAKEINFO=true install
 
 echo "=== gcc ==="
 mkdir -p "${SRC}/gcc-build"
@@ -102,23 +102,23 @@ cd "${SRC}/gcc-build"
   --with-mpfr="${DEPS}" \
   --with-pkgversion="WinAVR 20100110" \
   --with-bugurl="URL:http://sourceforge.net/tracker/?atid=520074&group_id=68108&func=browse"
-make configure-host
-make -j"${JOBS}" all-gcc LDFLAGS="-static"
-make install-gcc
-make -j"${JOBS}" all-target-libgcc
-make install-target-libgcc
+make configure-host MAKEINFO=true
+make -j"${JOBS}" all-gcc MAKEINFO=true LDFLAGS="-static"
+make MAKEINFO=true install-gcc
+make -j"${JOBS}" all-target-libgcc MAKEINFO=true
+make MAKEINFO=true install-target-libgcc
 
 echo "=== avr-libc ==="
 cd "${SRC}/avr-libc-1.6.7"
 ./configure --prefix="${PREFIX}" --host=avr --build="$(./config.guess)"
-make -j"${JOBS}"
-make install
+make -j"${JOBS}" MAKEINFO=true
+make MAKEINFO=true install
 
 echo "=== srecord ==="
 cd "${SRC}/srecord-1.47"
 ./configure --prefix="${PREFIX}"
-make -j1 LDFLAGS="-static"
-make install
+make -j1 MAKEINFO=true LDFLAGS="-static"
+make MAKEINFO=true install
 
 echo "=== prune documentation ==="
 rm -rf \
