@@ -18,6 +18,7 @@ ghcr.io/lmorrisonnautel/winavr-20100110:20100110
 | Ninja | Debian bookworm | For CMake `-G Ninja` |
 | CMake | Debian bookworm (3.25) | For current firmware builds |
 | git | Debian bookworm | For CI checkouts |
+| OpenSSH client | Debian bookworm | So `git submodule` can fetch `ssh` URLs |
 
 Binaries live in `/opt/winavr/bin`, which is on `PATH`. GMP 4.3.2 and MPFR 2.4.2 are linked into the compiler; they are not separate runtime dependencies.
 
@@ -47,7 +48,7 @@ docker run --rm -v "$PWD":/work -w /work \
   cmake -S . -B build -DCMAKE_C_COMPILER=avr-gcc -DCMAKE_CXX_COMPILER=avr-g++ -G Ninja
 ```
 
-The same CMake line with `-G "Unix Makefiles"` uses GNU Make. The image build compiles a small program for `atmega328p` and `atmega2560`, converts it with `avr-objcopy` and `srec_cat`, and checks `make`, `ninja`, and `cmake`.
+The same CMake line with `-G "Unix Makefiles"` uses GNU Make. The image build compiles a small program for `atmega328p` and `atmega2560`, converts it with `avr-objcopy` and `srec_cat`, and checks `make`, `ninja`, `cmake`, and `ssh`.
 
 ## Rebuild
 

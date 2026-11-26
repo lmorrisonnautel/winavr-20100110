@@ -3,7 +3,7 @@
 # Debian 7 (Wheezy) is the builder: its GCC 4.7, glibc 2.13, and texinfo 4.13
 # are close enough to compile the 2009 sources. Host tools are linked
 # statically and copied onto Debian 12 bookworm-slim, which supplies current
-# make, Ninja, CMake, git, and srecord.
+# make, Ninja, CMake, git, OpenSSH, and srecord.
 
 FROM --platform=linux/amd64 debian:bookworm-slim AS fetch
 
@@ -49,6 +49,7 @@ RUN apt-get update \
       cmake \
       srecord \
       git \
+      openssh-client \
       ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
@@ -58,7 +59,7 @@ ENV PATH="/opt/winavr/bin:${PATH}"
 WORKDIR /work
 
 LABEL org.opencontainers.image.title="WinAVR 20100110" \
-      org.opencontainers.image.description="AVR GCC 4.3.3, binutils 2.19, and avr-libc 1.6.7 for CI, with Debian make, Ninja, CMake, and srecord" \
+      org.opencontainers.image.description="AVR GCC 4.3.3, binutils 2.19, and avr-libc 1.6.7 for CI, with Debian make, Ninja, CMake, srecord, and ssh" \
       org.opencontainers.image.source="https://github.com/lmorrisonnautel/winavr-20100110" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
 
@@ -78,6 +79,7 @@ RUN set -eu; \
     make --version | head -n 1 | grep -q 'GNU Make'; \
     ninja --version >/dev/null; \
     cmake --version | head -n 1 | grep -q cmake; \
+    ssh -V 2>&1 | grep -q OpenSSH; \
     rm -f /tmp/t.c /tmp/t.elf /tmp/t.hex /tmp/t.srec
 
 CMD ["avr-gcc", "--version"]
