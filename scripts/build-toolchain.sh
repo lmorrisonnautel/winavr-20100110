@@ -77,6 +77,9 @@ cd "${SRC}/binutils-build"
   --disable-werror \
   --disable-shared \
   --enable-static
+# Configure the host modules before LDFLAGS is overridden. -all-static is a
+# libtool flag, and a subdirectory configure treats it as a linker option.
+make configure-host
 make -j"${JOBS}" LDFLAGS="-all-static"
 make install
 
@@ -99,6 +102,7 @@ cd "${SRC}/gcc-build"
   --with-mpfr="${DEPS}" \
   --with-pkgversion="WinAVR 20100110" \
   --with-bugurl="URL:http://sourceforge.net/tracker/?atid=520074&group_id=68108&func=browse"
+make configure-host
 make -j"${JOBS}" all-gcc LDFLAGS="-static"
 make install-gcc
 make -j"${JOBS}" all-target-libgcc
