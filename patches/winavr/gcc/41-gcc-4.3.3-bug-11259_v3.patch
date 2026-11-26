@@ -50,7 +50,7 @@ Index: gcc/config/avr/avr.md
 +  })
 +
  ;;|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
- ;; io
+ ;; ior
  
  (define_insn "iorqi3"
    [(set (match_operand:QI 0 "register_operand" "=r,d")

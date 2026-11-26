@@ -20,7 +20,7 @@ diff -C9 -r1.39 elf32-avr.c
 !   for (; isym < isymend; isym++)
       {
         if (isym->st_shndx == sec_shndx
-            && isym->st_value > add
+            && isym->st_value > addr
             && isym->st_value < toaddr)
           isym->st_value -= count;
       }
@@ -41,7 +41,7 @@ diff -C9 -r1.39 elf32-avr.c
 !   for (; isym != NULL && isym < isymend; isym++)
       {
         if (isym->st_shndx == sec_shndx
-            && isym->st_value > add
+            && isym->st_value > addr
             && isym->st_value < toaddr)
           isym->st_value -= count;
       }

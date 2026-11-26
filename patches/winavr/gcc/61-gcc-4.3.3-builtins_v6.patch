@@ -375,21 +375,21 @@ Index: gcc/config/avr/predicates.md
 +{
 +  tree void_ftype_void
 +    = build_function_type (void_type_node, void_list_node);
-+  tree uchar_ftype_ucha
++  tree uchar_ftype_uchar
 +    = build_function_type_list (unsigned_char_type_node, 
 +                                unsigned_char_type_node,
 +				NULL_TREE);
-+  tree uint_ftype_uchar_ucha
++  tree uint_ftype_uchar_uchar
 +    = build_function_type_list (unsigned_type_node, 
 +                                unsigned_char_type_node,
 +				unsigned_char_type_node, 
 +				NULL_TREE);
-+  tree int_ftype_char_cha
++  tree int_ftype_char_char
 +    = build_function_type_list (integer_type_node, 
 +                                char_type_node,
 +				char_type_node, 
 +				NULL_TREE);
-+  tree int_ftype_char_ucha
++  tree int_ftype_char_uchar
 +    = build_function_type_list (integer_type_node, 
 +                                char_type_node,
 +				unsigned_char_type_node, 

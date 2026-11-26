@@ -564,7 +564,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:101
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -579,7 +579,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:102
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -594,7 +594,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:103
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -609,7 +609,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:104
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -624,7 +624,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:105
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -639,7 +639,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:106
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes
@@ -654,7 +654,7 @@ atxmega128a1
 @@ -0,0 +1,12 @@
 +ARCH=avr:107
 +MACHINE=
-+SCRIPT_NAME=av
++SCRIPT_NAME=avr
 +OUTPUT_FORMAT="elf32-avr"
 +MAXPAGESIZE=1
 +EMBEDDED=yes

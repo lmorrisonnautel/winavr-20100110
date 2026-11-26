@@ -95,7 +95,7 @@
  }
 --- gcc/config/avr/avr.h.old	2009-11-24 16:42:27.812500000 -0700
 +++ gcc/config/avr/avr.h	2009-11-24 16:43:41.375000000 -0700
-@@ -80,6 +80,12 @@ extern const struct base_arch_s *avr_cu
+@@ -80,6 +80,12 @@ extern const struct base_arch_s *avr_cur
  	builtin_define ("__AVR_MEGA__");	\
        if (avr_current_arch->have_jmp_call)	\
  	builtin_define ("__AVR_HAVE_JMP_CALL__"); \
@@ -159,7 +159,7 @@
  %{mmcu=at90usb1287:crtusb1287.o%s}"
 --- gcc/config/avr/t-avr.old	2009-11-24 16:42:31.937500000 -0700
 +++ gcc/config/avr/t-avr	2009-11-24 16:43:41.375000000 -0700
-@@ -37,8 +37,8 @@ fp-bit.c: $(srcdir)/config/fp-bit.c $(s
+@@ -37,8 +37,8 @@ fp-bit.c: $(srcdir)/config/fp-bit.c $(sr
  
  FPBIT = fp-bit.c
  

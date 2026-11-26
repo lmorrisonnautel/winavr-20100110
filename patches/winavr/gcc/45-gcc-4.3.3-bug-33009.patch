@@ -79,5 +79,5 @@ Index: gcc/rtl-factoring.c
 -          delete_basic_block (split_block (bb, insn)->dest);
 +          delete_basic_block (asplit_block (bb, insn));
  
-           /* Emit an insn saving the return address to the link registe
+           /* Emit an insn saving the return address to the link register
               before the deleted sequence.  */

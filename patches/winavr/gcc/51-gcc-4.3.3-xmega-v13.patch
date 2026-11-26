@@ -689,7 +689,7 @@
    
    const char *const macro;
  };
-@@ -68,6 +71,13 @@ extern const struct base_arch_s *avr_cu
+@@ -68,6 +71,13 @@ extern const struct base_arch_s *avr_cur
  	builtin_define ("__AVR_HAVE_ELPMX__");	\
        if (avr_have_movw_lpmx_p)			\
  	builtin_define ("__AVR_HAVE_MOVW__");	\
@@ -703,7 +703,7 @@
        if (avr_have_movw_lpmx_p)			\
  	builtin_define ("__AVR_HAVE_LPMX__");	\
        if (avr_asm_only_p)			\
-@@ -88,6 +98,17 @@ extern const struct base_arch_s *avr_cu
+@@ -88,6 +98,17 @@ extern const struct base_arch_s *avr_cur
  	builtin_define ("__AVR_HAVE_EIJMP_EICALL__"); \
        if (TARGET_NO_INTERRUPTS)			\
  	builtin_define ("__NO_INTERRUPTS__");	\
@@ -802,7 +802,7 @@
  };
 --- gcc/config/avr/t-avr.old	2009-11-23 22:07:23.312500000 -0700
 +++ gcc/config/avr/t-avr	2009-11-23 22:09:07.046875000 -0700
-@@ -37,8 +37,8 @@ fp-bit.c: $(srcdir)/config/fp-bit.c $(s
+@@ -37,8 +37,8 @@ fp-bit.c: $(srcdir)/config/fp-bit.c $(sr
  
  FPBIT = fp-bit.c
  

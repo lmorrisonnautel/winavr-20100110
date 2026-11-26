@@ -8,7 +8,7 @@ Fix for bugs #34210, #35508.
  	cpu_type=arm
  	;;
 +avr-*-*)
-+	cpu_type=av
++	cpu_type=avr
 +	;;
  bfin*-*)
  	cpu_type=bfin
@@ -18,11 +18,11 @@ Fix for bugs #34210, #35508.
  	;;
  avr-*-*)
 +	# Make HImode functions for AVR
-+	tmake_file=${cpu_type}/t-av
++	tmake_file=${cpu_type}/t-avr
  	;;
  bfin*-elf*)
          ;;
-Index: config/avr/t-av
+Index: config/avr/t-avr
 ===================================================================
 --- libgcc/config/avr/t-avr    (revision 0)
 +++ libgcc/config/avr/t-avr    (revision 0)

@@ -28,7 +28,7 @@ AVR specific only
 +    #define FORMAT_DEFAULT format_bsd
 +    #define FORMAT_NAME "berkeley"
 +#elif FORMAT_DEFAULT_AVR
-+    #define FORMAT_DEFAULT format_av
++    #define FORMAT_DEFAULT format_avr
 +    #define FORMAT_NAME "avr"
  #endif
  

@@ -127,7 +127,7 @@ Index: avr.c
 +        fputs (".global __do_clear_bss\n", asm_out_file);
  }
  
- /* Choose the order in which to allocate hard registers fo
+ /* Choose the order in which to allocate hard registers for
 Index: avr.h
 ===================================================================
 --- gcc/config/avr/avr.h	(Revision 144406)

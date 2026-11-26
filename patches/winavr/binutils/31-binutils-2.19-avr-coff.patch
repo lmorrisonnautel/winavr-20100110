@@ -19,17 +19,17 @@ diff -Nur ../binutils-2.18.orig/binutils/doc/objcopy.1 ./binutils/doc/objcopy.1
  .RE
 +.IP "\fB\-\-change\-pathname\fR \fIold\fR=\fInew\fR" 4
 +.IX Item "--change-pathname old=new"
-+When converting debugging information using \fB\-\-debugging\fR, fo
++When converting debugging information using \fB\-\-debugging\fR, for
 +every pathname that starts with \fIold\fR, replace the matching part
 +by \fInew\fR.  This is intented to map pathnames between different
-+debugging tools, or when parts of the object file(s) had thei
++debugging tools, or when parts of the object file(s) had their
 +pathnames recorded in a different build environment.  Note that only
 +leading directory name components might be changed that way, since the
 +trailing filename could be recorded elsewhere as well (depending on the
 +debugging format of the input file).
 +.IP "\fB\-\-basename\fR"
 +.IX Item "--basename"
-+When converting debugging information using \fB\-\-debugging\fR, fo
++When converting debugging information using \fB\-\-debugging\fR, for
 +every pathname, strip all leading directory information.  This option
 +takes precedence over any \fB\-\-change\-pathname\fR option.  For some
 +debugging formats that cannot handle long filenames, this options is
@@ -95,7 +95,7 @@ diff -Nur ../binutils-2.18.orig/binutils/bucomm.c ./binutils/bucomm.c
    return ret;
  }
  
-+/* Return the basename of "file", i. e. everything minus whateve
++/* Return the basename of "file", i. e. everything minus whatever
 +   directory part has been provided.  Stolen from bfd/archive.c.
 +   Should we also handle the VMS case (as in bfd/archive.c)?  */
 +const char *
@@ -369,11 +369,11 @@ diff -Nur ../binutils-2.18.orig/binutils/objcopy.c ./binutils/objcopy.c
 @@ -2588,6 +2598,10 @@
      return write_ieee_debugging_info (obfd, dhandle);
  
-   if (bfd_get_flavour (obfd) == bfd_target_coff_flavou
+   if (bfd_get_flavour (obfd) == bfd_target_coff_flavour
 +      && bfd_get_arch (obfd) == bfd_arch_avr)
 +    return write_coff_debugging_info (obfd, dhandle, symcountp, symppp);
 +
-+  if (bfd_get_flavour (obfd) == bfd_target_coff_flavou
++  if (bfd_get_flavour (obfd) == bfd_target_coff_flavour
        || bfd_get_flavour (obfd) == bfd_target_elf_flavour)
      {
        bfd_byte *syms, *strings;
@@ -503,7 +503,7 @@ diff -Nur ../binutils-2.18.orig/binutils/rdcoff.c ./binutils/rdcoff.c
 +  switch (bfd_get_arch (abfd))
 +    {
 +    case bfd_arch_avr:
-+      /* AVR COFF wants to describe up to four registers by the fou
++      /* AVR COFF wants to describe up to four registers by the four
 +	 bytes of the 32-bit value.  Unused bytes are filled with
 +	 0xff.  In theory, this would allow for non-contiguous
 +	 register usage to hold a single value, but hopefully, no
@@ -567,7 +567,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +
 +   This program is free software; you can redistribute it and/or modify
 +   it under the terms of the GNU General Public License as published by
-+   the Free Software Foundation; either version 2 of the License, o
++   the Free Software Foundation; either version 2 of the License, or
 +   (at your option) any later version.
 +
 +   This program is distributed in the hope that it will be useful,
@@ -780,7 +780,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +   doesn't use any private data. */
 +struct coff_private_symdata
 +{
-+  unsigned int size;		/* size of symbol, used in AVR registe
++  unsigned int size;		/* size of symbol, used in AVR register
 +				   translation */
 +  struct coff_struct_hash_entry *shash; /* TS_STRUCT hash for fixups */
 +  struct coff_enum_hash_entry *ehash; /* TS_ENUM hash for fixups */
@@ -830,7 +830,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +  /* Size of standard objects on this arch. */
 +  unsigned int pointersize;
 +  unsigned int enumsize;
-+  /* Pending information when starting a function.  We have to defe
++  /* Pending information when starting a function.  We have to defer
 +     almost everything, some actions can be taken when seeing the
 +     starting block of that function, some will even have to wait
 +     until we see the end of the function. */
@@ -934,7 +934,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +static bfd_boolean coff_start_class_type
 +  PARAMS ((PTR, const char *, unsigned int, bfd_boolean, unsigned int, bfd_boolean,
 +	   bfd_boolean));
-+static bfd_boolean coff_class_static_membe
++static bfd_boolean coff_class_static_member
 +  PARAMS ((PTR, const char *, const char *, enum debug_visibility));
 +static bfd_boolean coff_class_baseclass
 +  PARAMS ((PTR, bfd_vma, bfd_boolean, enum debug_visibility));
@@ -957,7 +957,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +static bfd_boolean coff_variable
 +  PARAMS ((PTR, const char *, enum debug_var_kind, bfd_vma));
 +static bfd_boolean coff_start_function PARAMS ((PTR, const char *, bfd_boolean));
-+static bfd_boolean coff_function_paramete
++static bfd_boolean coff_function_parameter
 +  PARAMS ((PTR, const char *, enum debug_parm_kind, bfd_vma));
 +static bfd_boolean coff_start_block PARAMS ((PTR, bfd_vma));
 +static bfd_boolean coff_end_block PARAMS ((PTR, bfd_vma));
@@ -1056,7 +1056,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +
 +	  /* Well, maybe an old one actually?  If so, append it there.
 +	     This can happen for files that contribute to multiple
-+	     (input) sections that were concatenated by the linke
++	     (input) sections that were concatenated by the linker
 +	     (like crt1.S). */
 +	  for (l = 0; l < info->nunits; l++)
 +	    {
@@ -2389,7 +2389,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +  if (csymp == NULL)
 +    return FALSE;
 +
-+  /* Note that coff_fix_symbol_name() [coffgen.c] will fix this fo
++  /* Note that coff_fix_symbol_name() [coffgen.c] will fix this for
 +     us: the symbol name will be replaced by ".file", and the filename
 +     will be moved to the aux entries.  We use the long name obtained
 +     from the debugging information (that includes the full path) if
@@ -3276,7 +3276,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +#endif
 +
 +  /* COFF cannot really handle typedefs.  While there is the option to
-+     mark a symbol using the storage class C_TPDEF (so the COFF reade
++     mark a symbol using the storage class C_TPDEF (so the COFF reader
 +     will know that name), there is no way to place a reference to
 +     that typedef into the just 16 bits COFF reserves for all of its
 +     type information.  Thus, any use of the typedef must always fully
@@ -3912,7 +3912,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +    {
 +      /* This is the first line number of this function.  Fix the line
 +	 number for the .bf symbol immediately following the start of
-+	 function.  We also have to remember the starting line numbe
++	 function.  We also have to remember the starting line number
 +	 of our function since all line number entries are relative to
 +	 it in COFF.  Since regular line numbers must always be
 +	 non-zero, we artificially force the function to start one
@@ -3956,7 +3956,7 @@ diff -Nur ../binutils-2.18.orig/binutils/wrcoff.c ./binutils/wrcoff.c
 +  if (lineno > info->funlno)
 +    csymp->lineno[info->nlnos - 2].line_number = lineno - info->funlno;
 +  else
-+    /* Line number unreasonable.  Can e. g. happen for a line numbe
++    /* Line number unreasonable.  Can e. g. happen for a line number
 +       from an include file, which we cannot process in COFF.  Just
 +       set it to the first line, to avoid generating a large unsigned
 +       short (~ 65000) line number. */
@@ -4049,7 +4049,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coff-avr.c ./bfd/coff-avr.c
 +
 +This program is free software; you can redistribute it and/or modify
 +it under the terms of the GNU General Public License as published by
-+the Free Software Foundation; either version 2 of the License, o
++the Free Software Foundation; either version 2 of the License, or
 +(at your option) any later version.
 +
 +This program is distributed in the hope that it will be useful,
@@ -4324,7 +4324,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coff-avr.c ./bfd/coff-avr.c
 +   can make the correct adjustment.  This macro sets coffsym to the
 +   symbol from the original file, and uses it to set the addend value
 +   correctly.  If this is not a common symbol, the usual addend
-+   calculation is done, except that an additional tweak is needed fo
++   calculation is done, except that an additional tweak is needed for
 +   PC relative relocs.
 +   FIXME: This macro refers to symbols and asect; these are from the
 +   calling function, not the macro arguments.  */
@@ -4456,7 +4456,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coff-avr.c ./bfd/coff-avr.c
 +  /* Some AVR COFF producers seem to violate the COFF specs, and
 +     produce symbols for tag names that have the C_FOO filled in
 +     properly, but T_NULL as the base type value.  Patch up here,
-+     since some of our generic COFF tools (in particula
++     since some of our generic COFF tools (in particular
 +     binutils/rdcoff.c) rely on the correct data. */
 +  if (bt == T_NULL)
 +    switch (dst->n_sclass)
@@ -4667,7 +4667,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coff-ext-avr.c ./bfd/coff-ext-avr.c
 +
 +This program is free software; you can redistribute it and/or modify
 +it under the terms of the GNU General Public License as published by
-+the Free Software Foundation; either version 2 of the License, o
++the Free Software Foundation; either version 2 of the License, or
 +(at your option) any later version.
 +
 +This program is distributed in the hope that it will be useful,
@@ -4943,7 +4943,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coff-ext-avr.c ./bfd/coff-ext-avr.c
 +   can make the correct adjustment.  This macro sets coffsym to the
 +   symbol from the original file, and uses it to set the addend value
 +   correctly.  If this is not a common symbol, the usual addend
-+   calculation is done, except that an additional tweak is needed fo
++   calculation is done, except that an additional tweak is needed for
 +   PC relative relocs.
 +   FIXME: This macro refers to symbols and asect; these are from the
 +   calling function, not the macro arguments.  */
@@ -5270,7 +5270,7 @@ diff -Nur ../binutils-2.18.orig/bfd/coffgen.c ./bfd/coffgen.c
  	      if (last_file != NULL)
  		last_file->n_value = native_index;
  	      last_file = &(s->u.syment);
-+	      if (bfd_get_arch (bfd_ptr) == bfd_arch_av
++	      if (bfd_get_arch (bfd_ptr) == bfd_arch_avr
 +		  && bfd_coff_long_filenames (bfd_ptr)
 +		  && s->u.syment.n_numaux > 0)
 +		{
@@ -5465,7 +5465,7 @@ diff -Nur ../binutils-2.18.orig/include/coff/avr.h ./include/coff/avr.h
 +
 +   This program is free software; you can redistribute it and/or modify
 +   it under the terms of the GNU General Public License as published by
-+   the Free Software Foundation; either version 2 of the License, o
++   the Free Software Foundation; either version 2 of the License, or
 +   (at your option) any later version.
 +   
 +   This program is distributed in the hope that it will be useful,
