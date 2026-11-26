@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce the WinAVR 20100110 compiler, binutils, avr-libc, and SRecord.
+# Reproduce the WinAVR 20100110 compiler, binutils, and avr-libc.
 # Host executables are linked statically so they run on a newer Debian.
 set -euo pipefail
 
@@ -40,7 +40,6 @@ tar -xf gcc-4.3.3.tar.bz2
 tar -xf gmp-4.3.2.tar.bz2
 tar -xf mpfr-2.4.2.tar.bz2
 tar -xf avr-libc-1.6.7.tar.bz2
-tar -xf srecord-1.47.tar.gz
 
 apply_patches "${SRC}/binutils-2.19" /patches/winavr/binutils
 apply_patches "${SRC}/gcc-4.3.3" /patches/winavr/gcc
@@ -114,12 +113,6 @@ cd "${SRC}/avr-libc-1.6.7"
 make -j"${JOBS}" MAKEINFO=true
 make MAKEINFO=true install
 
-echo "=== srecord ==="
-cd "${SRC}/srecord-1.47"
-./configure --prefix="${PREFIX}"
-make -j1 MAKEINFO=true LDFLAGS="-static"
-make MAKEINFO=true install
-
 echo "=== prune documentation ==="
 rm -rf \
   "${PREFIX}/share/info" \
@@ -149,7 +142,6 @@ require_static() {
 require_static "${PREFIX}/bin/avr-gcc"
 require_static "${PREFIX}/bin/avr-as"
 require_static "${PREFIX}/bin/avr-ld"
-require_static "${PREFIX}/bin/srec_cat"
 cc1="$(find "${PREFIX}/libexec" -type f -name cc1 -print -quit)"
 test -n "${cc1}"
 require_static "${cc1}"

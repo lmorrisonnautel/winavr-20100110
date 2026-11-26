@@ -3,7 +3,7 @@
 # Debian 7 (Wheezy) is the builder: its GCC 4.7, glibc 2.13, and texinfo 4.13
 # are close enough to compile the 2009 sources. Host tools are linked
 # statically and copied onto Debian 12 bookworm-slim, which supplies current
-# make, CMake, and git.
+# make, Ninja, CMake, git, and srecord.
 
 FROM --platform=linux/amd64 debian:bookworm-slim AS fetch
 
@@ -33,7 +33,6 @@ RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive \
       patch \
       gawk \
       m4 \
-      libboost-dev \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=fetch /src /src
@@ -46,7 +45,9 @@ FROM --platform=linux/amd64 debian:bookworm-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       make \
+      ninja-build \
       cmake \
+      srecord \
       git \
       ca-certificates \
  && rm -rf /var/lib/apt/lists/*
@@ -57,7 +58,7 @@ ENV PATH="/opt/winavr/bin:${PATH}"
 WORKDIR /work
 
 LABEL org.opencontainers.image.title="WinAVR 20100110" \
-      org.opencontainers.image.description="AVR GCC 4.3.3, binutils 2.19, avr-libc 1.6.7, and SRecord 1.47 for CI" \
+      org.opencontainers.image.description="AVR GCC 4.3.3, binutils 2.19, and avr-libc 1.6.7 for CI, with Debian make, Ninja, CMake, and srecord" \
       org.opencontainers.image.source="https://github.com/lmorrisonnautel/winavr-20100110" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
 
@@ -72,9 +73,10 @@ RUN set -eu; \
     avr-gcc --version | head -n 1 | grep -q '4.3.3'; \
     avr-gcc -v 2>&1 | grep -q 'WinAVR 20100110'; \
     avr-as --version | head -n 1 | grep -q '2.19'; \
-    srec_cat -version 2>&1 | grep -q '1.47'; \
+    srec_cat -version >/dev/null; \
     grep -q '20090702' /opt/winavr/avr/include/avr/version.h; \
     make --version | head -n 1 | grep -q 'GNU Make'; \
+    ninja --version >/dev/null; \
     cmake --version | head -n 1 | grep -q cmake; \
     rm -f /tmp/t.c /tmp/t.elf /tmp/t.hex /tmp/t.srec
 

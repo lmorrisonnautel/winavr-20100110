@@ -13,8 +13,9 @@ ghcr.io/lmorrisonnautel/winavr-20100110:20100110
 | AVR Binutils | 2.19 | WinAVR patches, linked statically |
 | AVR GCC | 4.3.3 | C and C++, package version `WinAVR 20100110`, linked statically |
 | avr-libc | 1.6.7 | Release tarball plus the two WinAVR patches. The installed date stamp is `20090702`, matching WinAVR's `avr/version.h` (the tarball itself is stamped `20090701`) |
-| SRecord | 1.47 (`1.47.D001`) | `srec_cat`, `srec_cmp`, `srec_info`, linked statically |
+| SRecord | Debian bookworm (1.64) | `srec_cat`, `srec_cmp`, `srec_info`. WinAVR shipped 1.47; current firmware builds already use a newer `srec_cat` |
 | GNU Make | Debian bookworm (4.3) | Stand-in for WinAVR's make 3.81 |
+| Ninja | Debian bookworm | For CMake `-G Ninja` |
 | CMake | Debian bookworm (3.25) | For current firmware builds |
 | git | Debian bookworm | For CI checkouts |
 
@@ -43,10 +44,10 @@ docker run --rm -v "$PWD":/work -w /work \
 
 docker run --rm -v "$PWD":/work -w /work \
   ghcr.io/lmorrisonnautel/winavr-20100110:20100110 \
-  cmake -S . -B build -DCMAKE_C_COMPILER=avr-gcc -DCMAKE_CXX_COMPILER=avr-g++ -G "Unix Makefiles"
+  cmake -S . -B build -DCMAKE_C_COMPILER=avr-gcc -DCMAKE_CXX_COMPILER=avr-g++ -G Ninja
 ```
 
-The image build compiles a small program for `atmega328p` and `atmega2560`, converts it with `avr-objcopy` and `srec_cat`, and checks `make` and `cmake`.
+The same CMake line with `-G "Unix Makefiles"` uses GNU Make. The image build compiles a small program for `atmega328p` and `atmega2560`, converts it with `avr-objcopy` and `srec_cat`, and checks `make`, `ninja`, and `cmake`.
 
 ## Rebuild
 
@@ -60,4 +61,4 @@ Pushing `main` builds and publishes `linux/amd64` to GHCR.
 
 ## Licenses
 
-Binutils 2.19, GCC 4.3.3, and SRecord 1.47 are GPL-3.0-or-later. avr-libc is the avr-libc modified BSD license. The patches are the ones shipped in the WinAVR 20100110 installer. The Dockerfile and scripts in this repository exist to rebuild that combination.
+Binutils 2.19 and GCC 4.3.3 are GPL-3.0-or-later. avr-libc is the avr-libc modified BSD license. SRecord is Debian's GPL-3.0-or-later package. The patches are the ones shipped in the WinAVR 20100110 installer. The Dockerfile and scripts in this repository exist to rebuild that combination.

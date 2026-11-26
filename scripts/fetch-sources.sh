@@ -36,6 +36,3 @@ fetch mpfr-2.4.2.tar.bz2 \
 fetch avr-libc-1.6.7.tar.bz2 \
   https://ftp2.uib.no/nongnu/avr-libc/old-releases/avr-libc-1.6.7.tar.bz2 \
   https://savannah.mirrorservice.org/avr-libc/old-releases/avr-libc-1.6.7.tar.bz2
-
-fetch srecord-1.47.tar.gz \
-  https://downloads.sourceforge.net/project/srecord/srecord/1.47/srecord-1.47.tar.gz
