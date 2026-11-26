@@ -21,7 +21,7 @@ FROM --platform=linux/amd64 debian/eol:wheezy AS builder
 
 RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive \
  && echo 'APT::Get::AllowUnauthenticated "true";' >> /etc/apt/apt.conf.d/99archive \
- && printf 'deb http://archive.debian.org/debian wheezy main\n' > /etc/apt/sources.list \
+ && printf 'deb http://archive.debian.org/debian wheezy main\ndeb http://archive.debian.org/debian-security wheezy/updates main\n' > /etc/apt/sources.list \
  && apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential \
